@@ -73,10 +73,10 @@ def run_checkup(questions):
         totals["possible"] += points
         prompt = question["question"] + " (yes/no) "
         answer = input(prompt).strip().lower()
-        while answer not in ("yes", "no"):
+        while answer not in ("yes", "y", "no", "n"):
             print("Please enter yes or no.")
             answer = input(prompt).strip().lower()
-        if answer == "yes":
+        if answer in ("yes", "y"):
             print(f'{question["points"]} point')
             score += points
             totals["earned"] += points
@@ -94,11 +94,11 @@ def score_answers(questions):
     for question in questions:
         while True:
             answer = input(question["question"] + " (yes/no) ").strip().lower()
-            if answer == "yes":
+            if answer in ("yes", "y"):
                 print(f'{question["points"]} point')
                 score += question["points"]
                 break
-            if answer == "no":
+            if answer in ("no", "n"):
                 print("0 points.", question["fix"])
                 fixes.append(question["fix"])
                 break
@@ -116,31 +116,32 @@ def show_results(score, total_questions, fixes):
             print(f"- {fix}")
 
 
-def check_room_readiness():
-    room = input("Enter room number (for example, JL357): ").strip()
-    while not room:
-        print("Please enter a room number.")
-        room = input("Enter room number (for example, JL357): ").strip()
-
-    while True:
-        student_text = input("Enter the number of students: ").strip()
-        try:
-            students = int(student_text)
-        except ValueError:
-            print("Please enter a positive whole number.")
-            continue
-        if students <= 0:
-            print("Please enter a positive whole number.")
-            continue
-        break
-
-    available_computers = 20
-    shortage = max(students - available_computers, 0)
-    print(
-        f"Computer: {available_computers} available for {students} students. "
-        f"Short by {shortage}. Also available: JL354 (12). "
-        f"{room} is not ready: 1 item short."
+def show_risk_and_fixes(score, fixes, category_scores):
+    possible_points = sum(
+        totals["possible"] for totals in category_scores.values()
     )
+    percent = 100 * score / possible_points if possible_points else None
+    if percent is None:
+        print("Risk level unavailable because this checkup has no possible points.")
+    elif percent >= 75:
+        print(f"Risk level: Low ({percent:g}% of possible points earned)")
+    elif percent >= 50:
+        print(f"Risk level: Moderate ({percent:g}% of possible points earned)")
+    else:
+        print(f"Risk level: High ({percent:g}% of possible points earned)")
+
+    print("Points by category")
+    for category, totals in category_scores.items():
+        print(f'{category}: {totals["earned"]} of {totals["possible"]}')
+
+    if fixes:
+        print("Recommended fixes, highest points first")
+        ranked_fixes = sorted(fixes, key=lambda item: item["points"], reverse=True)
+        for fix in ranked_fixes:
+            print(f"- {fix['fix']}")
+        print(f'Your first step: {ranked_fixes[0]["fix"]}')
+    else:
+        print("Your answers flagged no fixes.")
 
 
 try:
@@ -157,21 +158,51 @@ except ValueError as error:
     raise SystemExit(f"Cannot use questions.csv. {error}")
 
 def main():
+    latest_checkup = None
     while True:
         print("\nRidgeline Hardware and Supply")
         print("1. Run the security checkup")
         print("2. Ask a plain-language question")
-        print("3. Check room readiness")
+        print("3. View risk level and recommended fixes")
         print("4. Quit")
         choice = input("Choose 1, 2, 3, or 4: ").strip()
         if choice == "1":
             score, fixes = score_answers(questions)
             show_results(score, len(questions), fixes)
+
+            missed_fixes = set(fixes)
+            missed_questions = [
+                question for question in questions if question["fix"] in missed_fixes
+            ]
+            category_scores = {}
+            for question in questions:
+                totals = category_scores.setdefault(
+                    question["category"], {"earned": 0, "possible": 0}
+                )
+                totals["possible"] += question["points"]
+                if question not in missed_questions:
+                    totals["earned"] += question["points"]
+
+            ranked_fix_questions = [
+                question for question in missed_questions
+            ]
+            latest_checkup = {
+                "score": score,
+                "fixes": ranked_fix_questions,
+                "category_scores": category_scores,
+            }
         elif choice == "2":
             text = input("What would you like help with? ").strip()
             print(answer_question(text))
         elif choice == "3":
-            check_room_readiness()
+            if latest_checkup is None:
+                print("Take the security checkup first. Choose 1 from the menu.")
+            else:
+                show_risk_and_fixes(
+                    latest_checkup["score"],
+                    latest_checkup["fixes"],
+                    latest_checkup["category_scores"],
+                )
         elif choice == "4":
             break
         else:

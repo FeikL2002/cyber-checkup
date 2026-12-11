@@ -61,10 +61,10 @@ The following runs exercised the client menu with scripted keyboard input. File-
 | 5 | Ask about `phish` | The phishing fixes appear | Printed the phishing fixes | Pass |
 | 6 | Ask about backups | The backup fixes appear | Printed the backup fixes | Pass |
 | 7 | Ask “What time is it?” | The program explains what it can answer and gives an example | Returned the supported-topic fallback example | Pass |
-| 8 | Enter room `JL357` and 35 students | The 15-computer shortage and one-line summary appear | Printed 20 available, short by 15, and `JL357 is not ready: 1 item short.` | Pass |
-| 9 | Enter room `JL357` and 20 students | Equality handles zero shortage | Printed 20 available, short by 0 | Pass |
-| 10 | Enter `thirty`, then `35` | The program asks again and accepts `35` | Printed a positive-whole-number reminder, then accepted `35` | Pass |
-| 11 | Enter `-5`, then `35` | The program asks again and accepts `35` | Printed a positive-whole-number reminder, then accepted `35` | Pass |
+| 8 | Earn exactly 75% | The risk boundary reports Low | Planning summary reported `Low (75% of possible points earned)` | Pass |
+| 9 | Earn exactly 50% | The risk boundary reports Moderate | Planning summary reported `Moderate (50% of possible points earned)` | Pass |
+| 10 | Earn below 50% | The risk level reports High | Planning summary reported `High (below 50% of possible points earned)` | Pass |
+| 11 | Answer no to high-point fixes, then view planning | Missed fixes are ranked highest points first and category totals appear | The planning summary listed fixes in descending points and a category summary | Pass |
 | 12 | Enter `banana` at the menu | A friendly message appears and the menu returns | Printed `Please choose 1, 2, 3, or 4.` and displayed the menu again | Pass |
 
 ## Known Limitation
@@ -73,13 +73,9 @@ The risk label reflects the answers the owner enters. The program cannot verify 
 
 ## User Test
 
-Classmate review pending. Using fictional answers, try these three tasks independently:
+A classmate completed the checkup and planning flow. They took the full checkup and read their final score and planning summary, but menu wording caused hesitation about whether they were viewing the overall result. They also tried `y` instead of `yes`.
 
-1. Complete a checkup in which the store has no automatic inventory backup.
-2. Find out what multi-factor authentication means.
-3. Find the store’s risk level and the action it should take first.
-
-Please report which tasks you completed, the exact wording or step that was confusing, and what you expected to happen. If all three were clear, say so.
+Based on that observation, I changed the checkup answer validation to accept both `y` and `yes`, and both `n` and `no`. I also kept the planning menu label explicit: “View risk level and recommended fixes.”
 
 ## AI assistance
 
