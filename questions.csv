@@ -1,0 +1,16 @@
+question,category,points,fix
+Have you ever tried getting your inventory file back from a backup?,Backups,1,Restore a copy of the inventory file to a separate folder and check that it opens.
+Does your inventory file get backed up automatically?,Backups,1,Set up a regular backup schedule for your inventory file.
+Do you keep a backup of your inventory that stays disconnected from the store computer?,Backups,1,Keep a backup on a separate drive and disconnect it when the backup finishes.
+Are your store computers set to install security updates automatically?,Software updates,1,Turn on automatic security updates on each store computer.
+Does someone check for updates that still need a restart to finish?,Software updates,1,Assign someone to check for pending restarts and restart the computers after closing.
+Does the company that makes your inventory software still provide security updates for your version?,Software updates,1,Ask the software provider how to upgrade to a version that still gets security updates.
+Does your work email require a second sign-in check when you use a new device?,Multifactor authentication,1,Turn on multifactor authentication for the owner’s email account.
+Does every account that can change your store’s security settings require a second sign-in check?,Multifactor authentication,1,Require multifactor authentication for every administrator account.
+Do you use a passkey or hardware security key to sign in to your work email?,Multifactor Authentication,1,Set up a passkey or hardware security key on your work email account.
+"When someone leaves your store, do you change any shared passwords they knew?",Shared Accounts,1,Change all shared passwords immediately whenever an employee or contractor leaves.
+Does each employee use their own individual login for store systems instead of sharing one account?,Shared Accounts,1,Create separate named user accounts for each employee so activity can be traced to an individual.
+"When a store tool requires a shared login, do you keep the password in a password manager instead of on paper or in chat?",Shared Accounts,1,Move any necessary shared credentials into an access-controlled password manager and restrict who can view them.
+"When an urgent email asks you to click a link and sign in, do you open the site from your own bookmark instead of clicking the link?",Phishing,1,Verify urgent account alerts by going to the official website directly rather than clicking links in emails.
+Do you check the sender's full email address and domain for subtle misspellings before trusting a request?,Phishing,1,"Inspect the full sender address and domain name for lookalike spellings before replying, clicking, or sharing information."
+"When you get an unexpected request for a payment, wire transfer, or gift card, do you confirm it by calling a known phone number?",Phishing,1,Verify any unusual financial or credential request through a trusted phone number or in person before acting on it.

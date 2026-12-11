@@ -60,6 +60,25 @@ Press Enter to run another checkup, or type 'quit' to exit: quit
 | Type `quit` at the prompt after the results | Exit before starting a second checkup | The program exited successfully after one result. Question 1 appeared only once. | Pass |
 | `  YES  ` on Question 1 | Award 1 point and move to Question 2 | Awarded 1 point and moved to Question 2 | Pass |
 
+| # | Test | Expected result | Actual result | Pass or fail |
+|---|---|---|---|---|
+| 1 | Run with a valid CSV | The checkup loads all 15 questions | Loaded all 15 questions from `questions.csv` | Pass |
+| 2 | Temporarily rename `questions.csv` | A clear missing-file message appears | `Could not load questions: [Errno 2] No such file or directory: 'questions.csv'` | Pass |
+| 3 | Put `one` in a `points` column | A clear load error appears | `Could not load questions: invalid literal for int() with base 10: 'one'` | Pass |
+| 4 | Ask for software updates | The software update fixes appear | Printed the 3 fixes from the Software updates category | Pass |
+| 5 | Ask about `phish` | The phishing fixes appear | Printed the 3 fixes from the Phishing category | Pass |
+| 6 | Ask about backups | The backup fixes appear | Printed the 3 fixes from the Backups category | Pass |
+| 7 | Ask “What time is it?” | The program explains what it can answer and gives an example | Returned the fallback suggestion for backups | Pass |
+| 8 | Enter room `JL357` and 35 students | The 15-computer shortage and one-line summary appear | Printed 20 available, short by 15, and `JL357 is not ready: 1 item short.` | Pass |
+| 9 | Enter room `JL357` and 20 students | Equality handles zero shortage | Printed 20 available, short by 0 | Pass |
+| 10 | Enter `thirty`, then `35` | The program asks again and accepts `35` | Printed a positive-whole-number reminder, then accepted `35` | Pass |
+| 11 | Enter `-5`, then `35` | The program asks again and accepts `35` | Printed a positive-whole-number reminder, then accepted `35` | Pass |
+| 12 | Enter `banana` at the menu | A friendly message appears and the menu returns | Printed `Please choose 1, 2, 3, or 4.` and displayed the menu again | Pass |
+
+## User Test
+
+No classmate was available to run the observe-and-change session in this environment. A full in-person User Test should be completed before final submission, recording what the classmate tried, where they hesitated, and any resulting change.
+
 ## Known Limitation
 
 This is a command-line script with no saved history between sessions, no weighted scoring across questions, and no automatic verification of whether security controls are actually configured on store devices.
