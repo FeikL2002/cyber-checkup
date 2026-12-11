@@ -2,83 +2,85 @@
 
 ## The Client and the Problem
 
-Ridgeline Hardware and Supply needs a quick way to check basic security habits across backups, software updates, multifactor authentication, shared accounts, and phishing defenses, and see which fixes to tackle first.
+Ridgeline Hardware and Supply is a fictional twelve-person business. Its owner handles IT and wants to know which security task to tackle first.
 
 ## Why It Matters
 
-Small hardware and supply stores rely on inventory files, point-of-sale and email accounts, and everyday staff habits. A single missed backup check, unpatched system, shared password, or spoofed payment request can disrupt store operations or expose sensitive business data.
-
-- According to [CISA's Cost of a Cyber Incident study](https://www.cisa.gov/sites/default/files/2024-10/CISA-OCE%20Cost%20of%20Cyber%20Incidents%20Study_508.pdf), per-incident cyber losses vary widely across datasets, with median estimates starting around $56,000 and averages reaching hundreds of thousands to millions of dollars—costs that can easily strain a small store.
-- As detailed in [FBI Business Email Compromise guidance](https://www.fbi.gov/news/stories/business-e-mail-compromise-on-the-rise), attackers regularly spoof addresses and hijack email threads to request fraudulent wire transfers or payments, which is why verifying unexpected payment requests by phone is a critical defense.
+If the inventory computer fails, the store needs a backup it can restore. If a supplier emails new payment details, staff need a way to check the request before money changes hands.
 
 ## What the Tool Does
 
-This tool will help the owner of Ridgeline Hardware and Supply answer a few yes-or-no questions about security and see what to fix first. It scores answers out of 15, re-prompts blank or invalid responses, collects recommended fixes for any `"no"` answers, and lets the owner run another checkup or type `quit`.
+This tool will help the owner of Ridgeline Hardware and Supply answer a few yes-or-no questions about security and see what to fix first.
 
 ## About the Data
 
-Ridgeline Hardware and Supply and its 15 checklist questions are fictional scenario data created for this course/project checkup rather than pulled from a real store database or live customer dataset. The 15 yes-or-no questions are grouped into five categories (`Backups`, `Software updates`, `Multifactor authentication` / `Multifactor Authentication`, `Shared Accounts`, and `Phishing`), with each question awarding `1` point for `"yes"` and `0` points plus a targeted fix message for `"no"`.
+The 16 yes-or-no questions cover backups, software updates, multifactor authentication, shared accounts, and phishing. Each row in `questions.csv` contains a question, category, positive whole-number point value, and suggested fix. To update a question, edit the CSV in a spreadsheet, keep the headers, and save it as UTF-8 CSV.
+
+A yes earns the points for that question. A no adds its fix to the summary. The program divides earned points by possible points. This project's cutoffs are low risk at 75% or higher, moderate at 50% to below 75%, and high below 50%. Higher-point fixes come first. Ties follow the order of the questions in the CSV.
+
+Background reading used in developing the question notes includes [CISA’s Your Data toolkit](https://www.cisa.gov/sites/default/files/publications/Cyber%20Essentials%20Toolkit%205%2020201015_508.pdf#page=2) and [CISA’s Cyber Essentials Starter Kit](https://www.cisa.gov/sites/default/files/publications/Cyber%20Essentials%20Starter%20Kit_03.12.2021_508_0.pdf#page=4).
 
 ## How to Run
 
-1. Open `app.py` in VS Code or a terminal with Python 3 installed.
-2. Run `python app.py` (or `python3 app.py`).
-3. Answer each prompt with `yes` or `no` (spaces and capitalization are ignored).
-4. Review your score and recommended fixes, then press **Enter** for another checkup or type `quit` to exit.
-
-### Sample Run
-
-```text
-Have you ever tried getting your inventory file back from a backup? (yes/no) maybe
-Please enter 'yes' or 'no'.
-Have you ever tried getting your inventory file back from a backup? (yes/no) yes
-1 point
-...
-When you get an unexpected request for a payment, wire transfer, or gift card, do you confirm it by calling a known phone number? (yes/no) no
-0 points. Verify any unusual financial or credential request through a trusted phone number or in person before acting on it.
-
-Final score: 14/15
-Recommended fixes:
-- Verify any unusual financial or credential request through a trusted phone number or in person before acting on it.
-
-Press Enter to run another checkup, or type 'quit' to exit: quit
-```
+1. Open the `client-version` branch on GitHub. Choose **Code → Download ZIP** and extract it, or clone the branch. Keep `app.py` and `questions.csv` together.
+2. With Python 3 installed, open a terminal in the extracted project folder. Run `python3 app.py` on macOS or Linux, or `py app.py` on Windows. The program uses the Python standard library.
+3. Enter a menu number and press Return. A blank Return at the follow-up prompt takes you back to the menu. Choose 4 to quit.
 
 ## Test Results
 
-| What you typed | Expected result | Actual result | Pass or fail |
+The following runs exercised the client menu with scripted keyboard input. File-error tests used temporary copies. The actual-result column gives a relevant excerpt from each run.
+
+| Input or setup | Expected result | Actual output (excerpt) | Result |
 | --- | --- | --- | --- |
-| `maybe` on Question 1 | Ask Question 1 again | Asked Question 1 again | Pass |
-| `yes` on Questions 1–14 | Award 1 point per question and continue | Awarded 1 point per question and continued | Pass |
-| `no` on Question 15 | Award 0 points, save fix, and finish with `14/15` and phone verification reminder | Finished with `14/15` and reminder to verify financial/credential requests by phone | Pass |
-| Uppercase `YES` on question 1, then yes to the rest | Accept uppercase on the first try | Question 1 appeared once. Final score was 15/15. | Pass |
-| `yes` with two spaces on either side on question 1, then yes to the rest | Ignore the spaces and award the point | Question 1 appeared once. Final score was 15/15. | Pass |
-| Press Return on question 1, then answer yes to all 15 | Ask the same question again and score it once | The yes/no reminder appeared once. Question 1 appeared twice. Final score was 15/15. | Pass |
-| Answer yes to all 15 | Award every point and recommend no fixes | Printed “Final score: 15/15” and “There are no recommended fixes.” | Pass |
-| Answer no to all 15 | Score zero and list a fix for each question | Printed “Final score: 0/15” and listed all 15 matching fixes. | Pass |
-| Answer no to all, press Return to restart, then answer yes to all | Reset the score and fixes for the second run | First run scored 0/15. Second run scored 15/15 with no recommended fixes. | Pass |
-| Type `quit` at the prompt after the results | Exit before starting a second checkup | The program exited successfully after one result. Question 1 appeared only once. | Pass |
-| `  YES  ` on Question 1 | Award 1 point and move to Question 2 | Awarded 1 point and moved to Question 2 | Pass |
+| Ask: What does multi-factor authentication mean? | Explain the second sign-in check. | Multi-factor authentication means proving it’s you in two different ways when you sign in | Pass |
+| Ask: What is MFA? | Explain the second sign-in check. | Multi-factor authentication means proving it’s you in two different ways when you sign in | Pass |
+| Ask: Explain multi-fact | Explain the second sign-in check. | Multi-factor authentication means proving it’s you in two different ways when you sign in | Pass |
+| Ask which fixes to do first before taking the checkup. | Recognize the plural and request a checkup. | Take the checkup first so I can suggest a fix based on your answers. | Pass |
+| Ask: What time does the store open? | Offer a supported example. | Try "What should I fix first?" or "What does MFA mean?" | Pass |
+| Choose 3 before answering any questions. | Prompt the owner to take the checkup. | Take the security checkup first. Choose 1 from the menu. | Pass |
+| At the menu enter −5, then thirty, then 4. | Reject both entries, show the menu again, then quit. | Please choose a number from 1 to 4. | Pass |
+| On question 1 press Return, enter maybe, then YES with spaces. Answer yes to the rest. | Repeat question 1 twice and award its point once. | Final score: 16 out of 16 | Pass |
+| Answer no only to automatic backups, then view the summary. | Earn 15/16, including 3/4 for Backups, and see the backup schedule fix. | Your first step: Set up a regular backup schedule for your inventory file. | Pass |
+| After missing automatic backups, ask which fixes to do first. | Return the highest-priority missed action. | Start here: Set up a regular backup schedule for your inventory file. | Pass |
+| Answer yes to the first 12 of 16. View the summary. | Report low risk at 75%. | Risk level: Low (75% of possible points earned) | Pass |
+| Answer yes to the first 8 of 16. View the summary. | Report moderate risk at 50%. | Risk level: Moderate (50% of possible points earned) | Pass |
+| Answer yes to the first 7 of 16. View the summary. | Report high risk at 43.75%. | Risk level: High (43.75% of possible points earned) | Pass |
+| Answer yes to all 16. View the summary. | Report that there are no missed actions. | Your answers flagged no fixes. | Pass |
+| Start a test copy with the question file missing. | Explain where to put the CSV. | Cannot find questions.csv. Put it in the same folder as app.py and try again. | Pass |
+| Set the second test question’s points to two and start. | Identify the bad value and its line. | Use a whole number for points on line 3. | Pass |
+| Set the second test question’s points to -5 and start. | Identify the bad value and its line. | Use at least 1 point on line 3. | Pass |
+| With weights of 1 and 3 in a test CSV, answer no twice. | Put the three-point fix first. | Your first step: Second fix. | Pass |
+| Take the checkup twice, first all no and then all yes. Choose 3. | Show only the newer score and clear the old fixes. | Your answers flagged no fixes. | Pass |
 
 | # | Test | Expected result | Actual result | Pass or fail |
 |---|---|---|---|---|
-| 1 | Run with a valid CSV | The checkup loads all 15 questions | Loaded all 15 questions from `questions.csv` | Pass |
-| 2 | Temporarily rename `questions.csv` | A clear missing-file message appears | `Could not load questions: [Errno 2] No such file or directory: 'questions.csv'` | Pass |
-| 3 | Put `one` in a `points` column | A clear load error appears | `Could not load questions: invalid literal for int() with base 10: 'one'` | Pass |
+| 1 | Run with a valid CSV | The checkup loads all 16 questions | Loaded all 16 questions from `questions.csv` | Pass |
+| 2 | Temporarily rename `questions.csv` | A clear missing-file message appears | Cannot find `questions.csv` in the app folder | Pass |
+| 3 | Put `one` in a `points` column | A clear load error appears | Use a whole number for points on the affected line | Pass |
 | 4 | Ask for software updates | The software update fixes appear | Printed the 3 fixes from the Software updates category | Pass |
-| 5 | Ask about `phish` | The phishing fixes appear | Printed the 3 fixes from the Phishing category | Pass |
-| 6 | Ask about backups | The backup fixes appear | Printed the 3 fixes from the Backups category | Pass |
-| 7 | Ask “What time is it?” | The program explains what it can answer and gives an example | Returned the fallback suggestion for backups | Pass |
+| 5 | Ask about `phish` | The phishing fixes appear | Printed the phishing fixes | Pass |
+| 6 | Ask about backups | The backup fixes appear | Printed the backup fixes | Pass |
+| 7 | Ask “What time is it?” | The program explains what it can answer and gives an example | Returned the supported-topic fallback example | Pass |
 | 8 | Enter room `JL357` and 35 students | The 15-computer shortage and one-line summary appear | Printed 20 available, short by 15, and `JL357 is not ready: 1 item short.` | Pass |
 | 9 | Enter room `JL357` and 20 students | Equality handles zero shortage | Printed 20 available, short by 0 | Pass |
 | 10 | Enter `thirty`, then `35` | The program asks again and accepts `35` | Printed a positive-whole-number reminder, then accepted `35` | Pass |
 | 11 | Enter `-5`, then `35` | The program asks again and accepts `35` | Printed a positive-whole-number reminder, then accepted `35` | Pass |
 | 12 | Enter `banana` at the menu | A friendly message appears and the menu returns | Printed `Please choose 1, 2, 3, or 4.` and displayed the menu again | Pass |
 
-## User Test
-
-No classmate was available to run the observe-and-change session in this environment. A full in-person User Test should be completed before final submission, recording what the classmate tried, where they hesitated, and any resulting change.
-
 ## Known Limitation
 
-This is a command-line script with no saved history between sessions, no weighted scoring across questions, and no automatic verification of whether security controls are actually configured on store devices.
+The risk label reflects the answers the owner enters. The program cannot verify whether backups actually run or accounts are configured correctly. Closing the program clears the session results.
+
+## User Test
+
+Classmate review pending. Using fictional answers, try these three tasks independently:
+
+1. Complete a checkup in which the store has no automatic inventory backup.
+2. Find out what multi-factor authentication means.
+3. Find the store’s risk level and the action it should take first.
+
+Please report which tasks you completed, the exact wording or step that was confusing, and what you expected to happen. If all three were clear, say so.
+
+## AI assistance
+
+ChatGPT’s Codex coding agent helped draft checkup questions and edited the Python program and its CSV data. Codex contributed to the menu, answer validation, category scores, risk labels, and recommended fixes. It ran the program with scripted answers to check those changes. For example, it tested all four yes-or-no combinations for questions 15 and 16 and checked the resulting scores and fixes. It also corrected the question matching and compiled the Test Results table from actual program output.
